@@ -12,9 +12,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.9
-  google_fonts: ^8.2.1
-  flutter_svg: ^2.3.2
+  cupertino_icons: ^2.0.0
+  google_fonts: ^9.0.0
+  flutter_svg: ^2.5.1
   flutter_table_plus:
     path: ../
 
@@ -53,7 +53,7 @@ dev_dependencies:
   # test/recipes_d_test.dart reads a motion's duration and bounce, and the
   # barrel re-exports `WheelMotion` alone, so its variants are importable only
   # from the package that declares them.
-  flutter_smooth_wheel_scroll: ^0.1.5
+  flutter_smooth_wheel_scroll: ^0.1.7
 
 flutter:
   uses-material-design: true
