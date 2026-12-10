@@ -59,11 +59,12 @@ a publish — as a rule that resolves the *next* case rather than the last one.
   bullet's *read the file listing* is the whole reason to run it. `CLAUDE.md`
   had claimed the opposite for long enough that a runnable gate was being
   skipped as N/A on every non-release change.
+- **Publishing runs in `.github/workflows/publish.yml`, and pushing the tag is the publish command.** A pushed `v<version>` tag starts it; the version must equal `pubspec.yaml`'s. It waits for approval in the GitHub environment `pub.dev`, then runs `flutter pub publish --dry-run` and `flutter pub publish --force` on a clean checkout with an OIDC token from `dart-lang/setup-dart`. pub.dev accepts only runs started by a tag push, and only where the package's admin page enables publishing from GitHub Actions for this repository with tag pattern `v{{version}}` and requires that environment (dart.dev/tools/pub/automated-publishing, read 2026-12-10).
 
 ## Code
 
 **None.** This territory has no source. Its artifacts are `pubspec.yaml`,
-`CHANGELOG.md`, `.pubignore` and the git tag — none of which a symbol check can
+`CHANGELOG.md`, `.pubignore`, the git tag and `.github/workflows/publish.yml` — none of which a symbol check can
 reach, which is exactly why nothing in the code gates any of it.
 
 ## Reference behaviour
@@ -88,4 +89,5 @@ publish.
 
 ## Known holes / open
 
-**None.**
+- **The publish workflow has not run yet** (added 2026-12-10). dart.dev documents only Dart packages; whether `flutter pub publish` picks up the token `setup-dart` writes shows at the first tagged release, and whether pub.dev's admin page and the `pub.dev` environment are set up shows only on pub.dev and in the repository's settings.
+- **Dependabot does not watch the publish workflow's actions.** It has no `github-actions` entry; whether to add one is the maintainer's call (2026-12-10).
